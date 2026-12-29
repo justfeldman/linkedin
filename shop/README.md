@@ -1,0 +1,10 @@
+# Property shopping list
+
+A shared page for comparing commercial properties: rent roll, debt coverage, cash needed, stress tests and Excel models.
+
+- `underwrite.js`: every calculation.
+- `workbook.js`: the Excel files, with live formulas.
+- `page.html`: the page. `python3 build.py` makes the single file to publish, `build/shop.html`.
+- `listings.json`: the starting list, from public listings. Not checked with brokers.
+
+Tests: `npm install --no-save exceljs@4.4.0 && node --test`. The Excel tests need LibreOffice.
