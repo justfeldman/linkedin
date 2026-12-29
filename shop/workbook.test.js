@@ -9,7 +9,7 @@ const W = require("./workbook.js");
 const list = require("./listings.json");
 const two = { ...list[0], tenants: [...list[0].tenants, { tenant: "Second", sf: 900, rent: 20000, recov: 3000, end: "2029-06-30", basis: "guess" }], fin: { rate: 5.5, amort: 20, term: 3 }, costs: { repairs: 25000 } };
 
-for (const [name, make] of [["budget", () => W.budget(ExcelJS, list)], ["model", () => W.fullModel(ExcelJS, list[0], "2026-12-29")], ["model-two", () => W.fullModel(ExcelJS, two, "2026-12-29")]])
+for (const [name, make] of [["budget", () => W.budget(ExcelJS, list)], ["model", () => W.fullModel(ExcelJS, list[0], "2026-12-29")], ["model-us", () => W.fullModel(ExcelJS, list.find((p) => p.id === "lem-turner-8000"), "2026-12-29")], ["model-two", () => W.fullModel(ExcelJS, two, "2026-12-29")]])
   test(`${name}: LibreOffice agrees with every stored value`, async () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), "wb-")), file = path.join(dir, `${name}.xlsx`);
     await make().xlsx.writeFile(file);

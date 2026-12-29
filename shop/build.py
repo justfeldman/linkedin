@@ -2,7 +2,7 @@
 from pathlib import Path
 here = Path(__file__).parent
 page = (here / "page.html").read_text()
-for mark, name in (("/*UNDERWRITE*/", "underwrite.js"), ("/*WORKBOOK*/", "workbook.js")):
+for mark, name in (("/*UNDERWRITE*/", "underwrite.js"), ("/*ENGINE*/", "engine.js"), ("/*WORKBOOK*/", "workbook.js")):
     assert page.count(mark) == 1
     page = page.replace(mark, "\n" + (here / name).read_text())
 out = here.parent / "build" / "shop.html"

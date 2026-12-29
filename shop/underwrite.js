@@ -3,24 +3,26 @@
   const DEFAULTS = {
     exp: { tax: 0, ins: 0, maint: 0, util: 0, mgmtPct: 3, vacPct: 5, reserve: 0.5 },
     fin: { ltv: 65, rate: 6, amort: 25, term: 5, target: 1.25 },
-    costs: { legal: null, reports: null, lenderPct: 1, repairs: 0, reserveMonths: 6 },
+    costs: { legal: null, reports: null, lenderPct: 1, titlePct: 0.5, repairs: 0, reserveMonths: 6 },
   };
+  /** A Canadian buyer usually gets a smaller, dearer loan in the US. These are assumptions, not quotes. */
+  const US_FIN = { ltv: 60, rate: 7 };
   const n = (v) => (Number.isFinite(+v) ? +v : 0);
-  const fill = (p) => ({ ...p, tenants: p.tenants || [], ...Object.fromEntries(Object.entries(DEFAULTS).map(([k, d]) => [k, { ...d, ...(p[k] || {}) }])) });
+  const fill = (p) => ({ ...p, tenants: p.tenants || [], ...Object.fromEntries(Object.entries(DEFAULTS).map(([k, d]) => [k, { ...d, ...(k === "fin" && p.country === "US" ? US_FIN : {}), ...(p[k] || {}) }])) });
 
-  /** Canadian fixed-rate mortgages compound twice a year, whatever the payment schedule. */
-  const monthlyRate = (pct) => Math.pow(1 + pct / 200, 1 / 6) - 1;
-  function payment(loan, pct, years) {
-    const i = monthlyRate(pct), m = years * 12;
+  /** Canadian fixed-rate mortgages compound twice a year. US ones compound monthly. */
+  const monthlyRate = (pct, us) => (us ? pct / 1200 : Math.pow(1 + pct / 200, 1 / 6) - 1);
+  function payment(loan, pct, years, us) {
+    const i = monthlyRate(pct, us), m = years * 12;
     return i ? (loan * i) / (1 - Math.pow(1 + i, -m)) : loan / m;
   }
-  function balance(loan, pct, years, afterMonths) {
-    const i = monthlyRate(pct), g = Math.pow(1 + i, afterMonths);
-    return Math.max(0, loan * g - (i ? (payment(loan, pct, years) * (g - 1)) / i : payment(loan, pct, years) * afterMonths));
+  function balance(loan, pct, years, afterMonths, us) {
+    const i = monthlyRate(pct, us), pay = payment(loan, pct, years, us), g = Math.pow(1 + i, afterMonths);
+    return Math.max(0, loan * g - (i ? (pay * (g - 1)) / i : pay * afterMonths));
   }
   /** Years to clear the loan if every spare dollar goes to it. Null when income never beats the interest. */
-  function sweepYears(loan, pct, noi) {
-    const i = monthlyRate(pct), pay = noi / 12;
+  function sweepYears(loan, pct, noi, us) {
+    const i = monthlyRate(pct, us), pay = noi / 12;
     if (loan <= 0) return 0;
     if (pay <= loan * i) return null;
     return (i ? -Math.log(1 - (loan * i) / pay) / Math.log(1 + i) : loan / pay) / 12;
@@ -49,10 +51,10 @@
   }
 
   function assess(raw, now = new Date()) {
-    const p = fill(raw), { fin, costs } = p, price = n(p.price);
+    const p = fill(raw), { fin, costs } = p, price = n(p.price), us = p.country === "US";
     const inc = income(p), hasRent = inc.rent > 0, hasPrice = price > 0;
     const out = { inc, hasRent, hasPrice, estimate: p.tenants.some((t) => n(t.rent) && !["lease", "statement"].includes(t.basis)) };
-    const annual = (loan, pct = n(fin.rate)) => 12 * payment(loan, pct, n(fin.amort));
+    const annual = (loan, pct = n(fin.rate)) => 12 * payment(loan, pct, n(fin.amort), us);
     const perDollar = annual(1);
     if (hasRent) {
       out.maxLoan = Math.max(0, inc.noi / n(fin.target) / perDollar);
@@ -63,7 +65,7 @@
     const loan = (price * n(fin.ltv)) / 100, debt = annual(loan);
     const use = {
       "Down payment": price - loan,
-      "Land transfer tax": landTransferTax(price),
+      ...(us ? { "Title insurance and recording": (price * n(costs.titlePct)) / 100 } : { "Land transfer tax": landTransferTax(price) }),
       Legal: costs.legal ?? defaultLegal(price),
       "Environmental, building and appraisal reports": costs.reports ?? defaultReports(price),
       "Lender and mortgage broker fees": (loan * n(costs.lenderPct)) / 100,
@@ -71,11 +73,11 @@
       "Safety fund": (debt / 12) * n(costs.reserveMonths),
     };
     const cash = Object.values(use).reduce((a, b) => a + b, 0);
-    const months = n(fin.term) * 12, left = balance(loan, n(fin.rate), n(fin.amort), months);
+    const months = n(fin.term) * 12, left = balance(loan, n(fin.rate), n(fin.amort), months, us);
     Object.assign(out, {
-      loan, debt, use, cash, hst: price * 0.13, left, paidInTerm: loan - left,
+      loan, debt, use, cash, hst: us ? 0 : price * 0.13, left, paidInTerm: loan - left,
       noiNeeded: n(fin.target) * debt,
-      balances: Array.from({ length: n(fin.amort) + 1 }, (_, y) => balance(loan, n(fin.rate), n(fin.amort), y * 12)),
+      balances: Array.from({ length: n(fin.amort) + 1 }, (_, y) => balance(loan, n(fin.rate), n(fin.amort), y * 12, us)),
       totalInterest: debt * n(fin.amort) - loan,
     });
     if (!hasRent) return { ...out, state: "rent" };
@@ -100,7 +102,7 @@
       ...out, dscr: ratio, state: ratio >= n(fin.target) ? "pass" : ratio >= 1 ? "thin" : "fail",
       capRate: inc.noi / price, cashFlow: inc.noi - debt, cashReturn: cash ? (inc.noi - debt) / cash : null,
       debtYield: loan ? inc.noi / loan : null, breakEven: (inc.expenses + debt) / inc.gross,
-      sweep: sweepYears(loan, n(fin.rate), inc.noi), secured,
+      sweep: sweepYears(loan, n(fin.rate), inc.noi, us), secured,
       stress: [
         ["Interest rate is 2 points higher at renewal", dscr(inc.noi, high), inc.noi - high],
         ["Rents fall 10%", dscr(cut.noi), cut.noi - debt],

@@ -1,6 +1,7 @@
 /* Builds the Excel files. Every result is a live formula, and also carries its value from underwrite.js,
    so the file reads correctly in previews that do not calculate. Tests check that the two agree. */
 (function (root) {
+  const us = (p) => p.country === "US";
   const U = root.Underwrite || require("./underwrite.js");
   const MONEY = '$#,##0;($#,##0);"-"', PCT = '0.0%;(0.0%);"-"', RATIO = '0.00"x"';
   const BLUE = "FF0000FF", INPUT = "FFFFF6CC";
@@ -37,7 +38,7 @@
   }
 
   const ROW = {};
-  function deals(wb, list, last, name) {
+  function deals(wb, list, last, name, fx) {
     const ws = wb.addWorksheet(name, { views: [{ state: "frozen", xSplit: 1, ySplit: 5 }] });
     ws.getColumn(1).width = 46;
     head(ws, "A1", "What each property costs to buy, and whether its rent pays the loan");
@@ -62,6 +63,7 @@
     line("key", "Key", null, (p, a, x, i) => "P" + (i + 1));
     line("name", "Property", null, (p) => p.name, true);
     line("city", "Location", null, (p) => p.city || "");
+    line("cur", "Currency", null, (p) => (us(p) ? "USD" : "CAD"));
     line("price", "Price ($)", MONEY, (p) => p.price ?? null);
     line("sf", "Building size (sq ft)", "#,##0", (p) => p.sf ?? null);
     section("Loan");
@@ -70,12 +72,13 @@
     line("amort", "Years to pay it off", "0", (p) => +p.fin.amort);
     line("target", "Debt coverage the lender wants", RATIO, (p) => +p.fin.target);
     line("loan", "Loan ($)", MONEY, (p, a, x) => ({ f: ifPrice(x, `${x("price")}*${x("ltv")}`), v: P(a, a.loan) }));
-    line("i", "Monthly interest rate (compounded twice a year)", "0.0000%", (p, a, x) => ({ f: `(1+${x("rate")}/2)^(1/6)-1`, v: U.monthlyRate(p.fin.rate) }));
+    line("i", "Monthly interest rate (CAD loans compound twice a year, USD monthly)", "0.0000%", (p, a, x) => ({ f: `IF(${x("cur")}="USD",${x("rate")}/12,(1+${x("rate")}/2)^(1/6)-1)`, v: U.monthlyRate(p.fin.rate, us(p)) }));
     line("debt", "Loan payments ($ a year)", MONEY, (p, a, x) => ({ f: ifPrice(x, `-12*PMT(${x("i")},${x("amort")}*12,${x("loan")})`), v: P(a, a.debt) }), true);
     section("Cash you need to buy");
     const use = (a, k) => P(a, a.use?.[k]);
     line("down", "Down payment", MONEY, (p, a, x) => ({ f: ifPrice(x, `${x("price")}-${x("loan")}`), v: use(a, "Down payment") }));
-    line("ltt", "Ontario land transfer tax", MONEY, (p, a, x) => { const c = x("price"); return { f: ifPrice(x, `MIN(${c},55000)*0.005+MAX(0,MIN(${c},250000)-55000)*0.01+MAX(0,MIN(${c},400000)-250000)*0.015+MAX(0,${c}-400000)*0.02`), v: use(a, "Land transfer tax") }; });
+    line("titlePct", "US title insurance and recording (% of price)", PCT, (p) => p.costs.titlePct / 100);
+    line("ltt", "Ontario land transfer tax, or US title and recording", MONEY, (p, a, x) => { const c = x("price"); return { f: ifPrice(x, `IF(${x("cur")}="USD",${c}*${x("titlePct")},MIN(${c},55000)*0.005+MAX(0,MIN(${c},250000)-55000)*0.01+MAX(0,MIN(${c},400000)-250000)*0.015+MAX(0,${c}-400000)*0.02)`), v: use(a, us(p) ? "Title insurance and recording" : "Land transfer tax") }; });
     line("legal", "Legal", MONEY, (p, a) => use(a, "Legal") || null);
     line("reports", "Environmental, building and appraisal reports", MONEY, (p, a) => use(a, "Environmental, building and appraisal reports") || null);
     line("lenderPct", "Lender and mortgage broker fee (% of loan)", PCT, (p) => p.costs.lenderPct / 100);
@@ -84,7 +87,9 @@
     line("months", "Safety fund (months of loan payments)", "0", (p) => +p.costs.reserveMonths || 0);
     line("safety", "Safety fund", MONEY, (p, a, x) => ({ f: ifPrice(x, `${x("debt")}/12*${x("months")}`), v: use(a, "Safety fund") }));
     line("cash", "Total cash needed", MONEY, (p, a, x) => ({ f: ifPrice(x, `${x("down")}+${x("ltt")}+${x("legal")}+${x("reports")}+${x("lender")}+${x("repairs")}+${x("safety")}`), v: P(a, a.cash) }), true);
-    line("hst", "HST to plan for (13%; ask your accountant if you must pay it in cash)", MONEY, (p, a, x) => ({ f: ifPrice(x, `${x("price")}*0.13`), v: P(a, a.hst) }));
+    line("hst", "Ontario HST to plan for (13%; ask your accountant if you must pay it in cash)", MONEY, (p, a, x) => ({ f: ifPrice(x, `IF(${x("cur")}="USD",0,${x("price")}*0.13)`), v: P(a, a.hst) }));
+    line("fx", "Canadian dollars for one unit of this currency", "0.0000", (p) => (us(p) ? fx : 1));
+    line("cad", "Total cash needed in Canadian dollars", MONEY, (p, a, x) => ({ f: ifPrice(x, `${x("cash")}*${x("fx")}`), v: P(a, a.cash * (us(p) ? fx : 1)) }), true);
     section("Income in a year");
     const sum = (c, k) => `SUMIFS('Rent rolls'!$${c}$4:$${c}$${Math.max(last, 4)},'Rent rolls'!$A$4:$A$${Math.max(last, 4)},${k})`;
     line("rent", "Net rent", MONEY, (p, a, x) => ({ f: sum("E", x("key")), v: a.inc.rent }));
@@ -162,11 +167,11 @@
     const rx = row("Costs, including management and repair savings", (c) => `(${D("tax")}+${D("ins")}+${D("maint")}+${D("util")}+${D("resSf")}*N(${D("sf")}))*(1+${I.cg})^(${c}$${YR}-1)+${c}${rc}*${D("mgmtPct")}`, costs);
     const noi = coll.map((c, k) => c - costs[k]);
     const rn = row("Net operating income (NOI)", (c) => `${c}${rc}-${c}${rx}`, noi, MONEY, true);
-    const term = +p.fin.term, am = +p.fin.amort, balT = U.balance(a.loan, p.fin.rate, am, term * 12), late = (y) => y > term;
-    const pay = Y.map((y) => 12 * (late(y) ? U.payment(balT, m.rateAfter * 100, am - term) : U.payment(a.loan, p.fin.rate, am)));
-    const i2 = `((1+${I.rate2}/2)^(1/6)-1)`, i1 = D("i"), pmt1 = `(${D("debt")}/12)`, bT = `FV(${i1},${I.term}*12,${pmt1},-${D("loan")})`, pmt2 = `(-PMT(${i2},(${D("amort")}-${I.term})*12,${bT}))`;
+    const term = +p.fin.term, am = +p.fin.amort, balT = U.balance(a.loan, p.fin.rate, am, term * 12, us(p)), late = (y) => y > term;
+    const pay = Y.map((y) => 12 * (late(y) ? U.payment(balT, m.rateAfter * 100, am - term, us(p)) : U.payment(a.loan, p.fin.rate, am, us(p))));
+    const i2 = `IF(${D("cur")}="USD",${I.rate2}/12,(1+${I.rate2}/2)^(1/6)-1)`, i1 = D("i"), pmt1 = `(${D("debt")}/12)`, bT = `FV(${i1},${I.term}*12,${pmt1},-${D("loan")})`, pmt2 = `(-PMT(${i2},(${D("amort")}-${I.term})*12,${bT}))`;
     const rd = row("Loan payments", (c) => `IF(${c}$${YR}>${I.term},12*${pmt2},${D("debt")})`, pay);
-    const bal = Y.map((y) => (late(y) ? U.balance(balT, m.rateAfter * 100, am - term, (y - term) * 12) : U.balance(a.loan, p.fin.rate, am, y * 12)));
+    const bal = Y.map((y) => (late(y) ? U.balance(balT, m.rateAfter * 100, am - term, (y - term) * 12, us(p)) : U.balance(a.loan, p.fin.rate, am, y * 12, us(p))));
     const rb = row("Loan still owed at year end", (c) => `IF(${c}$${YR}>${I.term},FV(${i2},(${c}$${YR}-${I.term})*12,${pmt2},-${bT}),FV(${i1},${c}$${YR}*12,${pmt1},-${D("loan")}))`, bal);
     row("Debt coverage", (c) => `${c}${rn}/${c}${rd}`, noi.map((n, k) => n / pay[k]), RATIO, true);
     p.tenants.forEach((t, k) => lets.push(Y.map((y) => (ends[k] === y ? (+t.sf || 0) * m.leasingSf : 0))));
@@ -190,14 +195,14 @@
   function start(ExcelJS) { const wb = new ExcelJS.Workbook(); wb.calcProperties.fullCalcOnLoad = true; return wb; }
   /** Sheets are added in reading order, but formulas need the rent roll's length first. */
   const count = (list) => 3 + list.reduce((s, p) => s + p.tenants.length, 0);
-  function budget(ExcelJS, props) {
+  function budget(ExcelJS, props, fx = 1.434) {
     const list = props.map(U.fill), wb = start(ExcelJS);
-    deals(wb, list, count(list), "Compare"); rentRolls(wb, list);
+    deals(wb, list, count(list), "Compare", fx); rentRolls(wb, list);
     return wb;
   }
-  function fullModel(ExcelJS, prop, today) {
+  function fullModel(ExcelJS, prop, today, fx = 1.434) {
     const p = U.fill(prop), wb = start(ExcelJS);
-    deals(wb, [p], count([p]), "Deal"); rentRolls(wb, [p]); tenYears(wb, p, today);
+    deals(wb, [p], count([p]), "Deal", fx); rentRolls(wb, [p]); tenYears(wb, p, today);
     return wb;
   }
   const api = { budget, fullModel, irr };
