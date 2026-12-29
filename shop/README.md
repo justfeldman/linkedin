@@ -9,3 +9,5 @@ A shared page for comparing commercial properties: rent roll, debt coverage, cas
 - `listings.json`: the starting list, from public listings. Not checked with brokers.
 
 Tests: `npm install --no-save exceljs@4.4.0 && node --test`. The Excel tests need LibreOffice.
+
+The map: `map.js` draws it from `mapdata.js`, which `make-mapdata.js` makes from public data. Markers show cities, not street addresses.

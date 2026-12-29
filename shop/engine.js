@@ -64,6 +64,16 @@
   const plain = (s) => String(s || "").toLowerCase().replace(/\b(street|road|avenue|drive|boulevard|unit|east|west|north|south)\b/g, (w) => ({ street: "st", road: "rd", avenue: "ave", drive: "dr", boulevard: "blvd", unit: "", east: "e", west: "w", north: "n", south: "s" })[w]).replace(/[^a-z0-9]/g, "");
   const known = (list, x) => list.some((p) => (x.link && p.link === x.link) || (plain(p.name) && plain(p.name) === plain(x.name) && (!p.city || !x.city || plain(p.city) === plain(x.city))));
 
-  const api = { RULES, rules, remember, learn, step, checks, due, market, known, proven, isUS };
+  /** A page of search results or a category page is not a property's own page. */
+  const ownPage = (u) => /^https:\/\//.test(u || "") && !/\/search\/|\/b-[a-z]|\/k0[a-z]?\d|\/(for-sale|commercial|real-estate|investment|listings?|properties)\/?$/i.test(u.split("?")[0]);
+  /** Everything worth opening to see a property, and a map when there is a street number. */
+  function places(p) {
+    const seen = new Set(), out = [];
+    for (const x of [...(p.links || []), { label: "Listing", url: p.link }]) if (x && /^https:\/\//.test(x.url || "") && !seen.has(x.url) && seen.add(x.url)) out.push({ label: x.label || "Listing", url: x.url });
+    if (/\d/.test(p.name || "") && p.city) out.push({ label: "Map and street photos", url: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(p.name.split(/, (?=\d)/).pop().replace(/ \(.*\)/, "") + ", " + p.city + (isUS(p) ? "" : ", Ontario")) });
+    return out;
+  }
+
+  const api = { ownPage, places, RULES, rules, remember, learn, step, checks, due, market, known, proven, isUS };
   if (typeof module !== "undefined") module.exports = api; else root.Engine = api;
 })(globalThis);

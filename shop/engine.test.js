@@ -41,6 +41,15 @@ test("the engine learns how much advertised income is overstated", () => {
 test("a known risk moves a property down the list", () => {
   assert.ok(step(p({ risk: "Gas station" })).rank > step(p()).rank);
 });
+test("search pages are not accepted as a property page", () => {
+  for (const u of ["https://www.kijiji.ca/b-ontario/retail-plaza/k0l9004", "https://www.loopnet.ca/search/retail-properties/hamilton-on--canada/for-sale/", "http://x.ca/1", null]) assert.equal(E.ownPage(u), false, u);
+  for (const x of require("./listings.json")) for (const l of x.links) if (x.id !== "burlington-strip") assert.ok(E.ownPage(l.url), l.url);
+});
+test("the map link uses the street address", () => {
+  const url = (o) => E.places({ city: "Orlando, FL", country: "US", ...o }).map((x) => x.url).join();
+  assert.match(url({ name: "Amscot strip center, 7501 E Colonial Dr" }), /query=7501%20E%20Colonial%20Dr%2C%20Orlando%2C%20FL$/);
+  assert.equal(url({ name: "Strip plaza, six tenants" }), "");
+});
 test("US cash is compared in Canadian dollars, with US loan rules", () => {
   const us = p({ country: "US" }), s = step(us, { usdCad: 1.5 });
   assert.ok(Math.abs(s.cash - s.a.cash * 1.5) < 1e-6);

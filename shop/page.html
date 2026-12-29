@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <title>Property shopping list</title>
-<meta name="claude:search" content="A shared list of commercial properties for sale in Ontario. Each one has a rent roll, debt coverage, the cash needed to buy and stress tests. People edit the numbers, add notes, search for listings and download Excel models. A plain property calculator and deal tracker.">
+<meta name="claude:search" content="A shared list of commercial properties for sale in Ontario. Each one has a rent roll, debt coverage, the cash needed to buy and stress tests. People edit the numbers, add notes, search for listings and download Excel models. Two maps show the cities. A plain property calculator and deal tracker.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&display=swap">
 <style>
-:root{color-scheme:light;--bg:#fff;--ink:#101418;--soft:#56616c;--line:#d5dade;--fill:#f3f5f6;--key:#ffd84a;--on-key:#101418;--bad:#a3271c;--link:#1d4f91}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#101418;--ink:#f1f3f4;--soft:#a7b1ba;--line:#343c44;--fill:#1a2026;--bad:#ff9c8f;--link:#9cc4ff}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#101418;--ink:#f1f3f4;--soft:#a7b1ba;--line:#343c44;--fill:#1a2026;--bad:#ff9c8f;--link:#9cc4ff}
+:root{color-scheme:light;--bg:#fff;--ink:#101418;--soft:#56616c;--line:#d5dade;--fill:#f3f5f6;--key:#ffd84a;--on-key:#101418;--bad:#a3271c;--good:#1d6b3a;--water:#d5e4ec;--link:#1d4f91}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#101418;--ink:#f1f3f4;--soft:#a7b1ba;--line:#343c44;--fill:#1a2026;--bad:#ff9c8f;--good:#8fd3a5;--water:#26404e;--link:#9cc4ff}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#101418;--ink:#f1f3f4;--soft:#a7b1ba;--line:#343c44;--fill:#1a2026;--bad:#ff9c8f;--good:#8fd3a5;--water:#26404e;--link:#9cc4ff}
 *{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Manrope,system-ui,sans-serif;overflow-wrap:break-word}
 main{max-width:1080px;margin:0 auto;padding:28px 20px 80px}
@@ -24,10 +24,21 @@ textarea{min-height:96px;resize:vertical}label{display:block;font-size:14px;colo
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.top{justify-content:space-between;align-items:flex-start}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;align-items:end}
 #notice{border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:16px 0}
-.list{list-style:none;margin:20px 0 0;padding:0;border-top:1px solid var(--ink)}
-.list a{display:grid;grid-template-columns:minmax(0,2.4fr) repeat(3,minmax(0,1fr)) minmax(0,1.5fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none;align-items:baseline}
-.list a:hover .name{text-decoration:underline}.name{font-weight:700}.num{font-variant-numeric:tabular-nums}
-.list small{display:block;color:var(--soft);font-size:13px}.gone{opacity:.55}.stages{list-style:none;padding:0;margin:0 0 20px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.stages li{border-top:2px solid var(--ink);padding-top:8px}.stages b{font-size:24px;display:block;font-variant-numeric:tabular-nums}.stages small{color:var(--soft);display:block;font-size:13px}
+.list{list-style:none;margin:6px 0 0;padding:0;border-top:1px solid var(--ink)}
+.list li,.heads{display:grid;grid-template-columns:minmax(0,2.5fr) repeat(3,minmax(0,1fr)) minmax(0,1.5fr);gap:16px}
+.list li{padding:14px 0 6px;border-bottom:1px solid var(--line)}
+.name{font-weight:700}.list .name{color:inherit;text-decoration:none}.list .name:hover{text-decoration:underline}.num{font-variant-numeric:tabular-nums}.list small{display:block;color:var(--soft);font-size:13px}
+.list small.pass{color:var(--good)}.list small.fail{color:var(--bad)}
+.see{display:flex;flex-wrap:wrap;column-gap:18px;font-size:14px}.see a{display:inline-flex;align-items:center;min-height:44px}
+#tabs{display:flex;gap:22px;border-bottom:1px solid var(--line);margin-bottom:26px;overflow-x:auto}#tabs a{flex:none;color:var(--soft);text-decoration:none;font-weight:500;padding:10px 0;min-height:44px;border-bottom:3px solid transparent}#tabs a[aria-current]{color:var(--ink);font-weight:700;border-color:var(--ink)}
+.maps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}.maps.one{grid-template-columns:minmax(0,1fr)}.maps figure{margin:0;position:relative;background:var(--fill);border-radius:8px;overflow:hidden}.maps svg{display:block;width:100%;height:360px}.maps figcaption{position:absolute;left:12px;top:8px;font-size:13px;color:var(--soft);pointer-events:none}
+#mapUsBox{background:var(--water)}.water{fill:var(--water)}.land{fill:var(--fill);stroke:var(--line);stroke-width:1}.lake{font-size:12px;fill:var(--soft)}.lead{stroke:var(--ink)}.true{fill:var(--ink)}
+.pin{cursor:pointer;outline-offset:0}.dot{fill:var(--bg);stroke:var(--ink);stroke-width:1.5}.count{font-size:13px;font-weight:700;fill:var(--ink)}.city{font-size:13px;font-weight:500;fill:var(--ink);paint-order:stroke;stroke:var(--fill);stroke-width:3px}
+.pin.good .dot{fill:var(--key)}.pin.good .count{fill:var(--on-key)}.pin.on .dot{fill:var(--ink)}.pin.on .count{fill:var(--bg)}
+.next{background:var(--key);color:var(--on-key);border-radius:8px;padding:12px 18px;max-width:none;margin:18px 0 0}.next a{color:inherit;font-weight:700}
+.bar{margin-top:30px}.bar h2{margin:0}.inline{display:flex;align-items:center;gap:8px;margin-left:auto}.inline select{width:auto;margin:0}
+details.big{border-top:1px solid var(--line);margin-top:36px;padding-top:8px}
+.gone{opacity:.55}.stages{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.stages li{border-top:2px solid var(--ink);padding-top:8px}.stages b{font-size:24px;display:block;font-variant-numeric:tabular-nums}.stages small{color:var(--soft);display:block;font-size:13px}
 .hero{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;margin:22px 0;align-items:center}
 .key{background:var(--key);color:var(--on-key);border-radius:8px;padding:18px 22px}.key b{display:block;font-size:60px;line-height:1.05;font-variant-numeric:tabular-nums}.key b.words{font-size:28px}
 .key a{color:inherit;font-weight:700}.hero h2{margin:0 0 8px}
@@ -36,45 +47,55 @@ dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16p
 .tenant{display:grid;grid-template-columns:2fr .8fr 1.1fr 1.1fr 1.2fr 1.3fr 44px;gap:8px;align-items:end;padding:10px 0;border-bottom:1px solid var(--line)}.tenant label{font-size:13px}.tenant button{padding:0;border-color:var(--line)}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px}.chart svg{display:block;width:100%;height:auto;overflow:visible}.chart text{font:12px Manrope,sans-serif;fill:var(--soft)}
 #answer{white-space:pre-wrap;max-width:72ch}
-details{margin:12px 0}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}
-@media (max-width:760px){.list a{grid-template-columns:1fr 1fr;gap:6px 14px}.list a>:first-child,.list a>:last-child{grid-column:1/-1}.list .label{display:inline}.hero,.two{grid-template-columns:minmax(0,1fr);gap:18px}.stages{grid-template-columns:1fr 1fr}.tenant{grid-template-columns:1fr 1fr}.tenant label:first-child{grid-column:1/-1}h1{font-size:25px}main{padding:20px 16px 64px}}
+details{margin:12px 0}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:10px;font-weight:700;list-style:none}summary::-webkit-details-marker{display:none}summary::before{content:"+";font-size:22px;font-weight:500;width:16px;text-align:center}[open]>summary::before{content:"\2212"}
+@media (max-width:760px){.list li{grid-template-columns:1fr 1fr;gap:6px 14px}.list li>:first-child,.list li>:last-child{grid-column:1/-1}.list .label{display:inline}.maps{grid-template-columns:minmax(0,1fr)}.maps svg{height:300px}#mapUsBox svg{height:220px}.inline{margin-left:0}.hero,.two{grid-template-columns:minmax(0,1fr);gap:18px}.stages{grid-template-columns:1fr 1fr}.tenant{grid-template-columns:1fr 1fr}.tenant label:first-child{grid-column:1/-1}h1{font-size:25px}main{padding:20px 16px 64px}}
 @media (min-width:761px){.list .label{display:none}}
-.heads{display:grid;grid-template-columns:minmax(0,2.4fr) repeat(3,minmax(0,1fr)) minmax(0,1.5fr);gap:16px;color:var(--soft);font-size:14px;margin-top:24px}.heads+.list{margin-top:6px}@media (max-width:760px){.heads{display:none}}
+.heads{color:var(--soft);font-size:14px;margin-top:24px}.heads+.list{margin-top:6px}@media (max-width:760px){.heads{display:none}}
 </style>
 </head>
 <body>
 <main>
 <div id="notice" role="status">Loading the shared list…</div>
 
+<nav id="tabs" aria-label="Views"><a href="#" data-view="list">Properties</a><a href="#find-more" data-view="find">Find more</a><a href="#where-to-buy" data-view="where">Where to buy</a></nav>
+
 <section id="home">
   <div class="row top"><div><h1>Commercial properties we could buy</h1><p id="summary" class="soft"></p></div>
-  <div class="row"><button id="excel" class="main">Excel: compare all</button><button id="add">Add a property</button></div></div>
-  <div class="hero"><div class="key" id="nextKey"><span>Do this next</span><b class="words" id="nextDo"></b><span id="nextFor"></span></div>
-  <div><h2>The loop</h2><p class="small" id="loopText"></p><div class="row"><button id="run">Run the loop</button><span id="lastRun" class="small soft"></span></div><p id="runState" class="small soft" role="status"></p></div></div>
-  <ol class="stages" id="stages"></ol>
-  <div class="row" style="margin-top:14px"><label>Location<select id="where"></select></label><label>Order<select id="order"><option value="next">Next step</option><option value="dscr">Best debt coverage</option><option value="cash">Least cash needed</option><option value="price">Lowest price</option></select></label>
-  </div>
+  <div class="row"><button id="excel">Excel</button><button id="add">Add a property</button></div></div>
+  <div id="maps" class="maps" hidden><figure id="mapCaBox"><svg id="mapCa" role="group" aria-label="Map of properties in Ontario"></svg><figcaption>Ontario</figcaption></figure><figure id="mapUsBox"><svg id="mapUs" role="group" aria-label="Map of properties in the United States"></svg><figcaption>United States</figcaption></figure></div>
+  <p class="small soft" id="mapNote"></p>
+  <p class="next" id="nextKey"><b id="nextDo"></b> <span id="nextFor"></span></p>
+  <div class="row bar"><h2 id="listTitle"></h2><button id="showAll" class="plain" hidden>Show all</button><label class="inline">Sort by <select id="order"><option value="next">Best to check next</option><option value="dscr">Debt coverage</option><option value="cash">Least cash needed</option><option value="price">Lowest price</option></select></label></div>
   <div class="heads" aria-hidden="true"><span>Property</span><span>Price</span><span>Cash needed</span><span>Debt coverage</span><span>Next step</span></div>
   <ul class="list" id="list"></ul>
-  <h2>Which locations look good</h2>
+</section>
+
+<section id="findView" hidden>
+  <h1>Find more</h1><p id="loopText"></p>
+  <div class="row"><button id="run" class="main">Run the loop</button><span id="lastRun" class="small soft"></span></div><p id="runState" class="small soft" role="status"></p>
+  <ol class="stages" id="stages"></ol>
+  <h2>Search one place</h2>
+  <form id="finder" class="row"><label style="flex:1 1 220px">City or area<input id="city" value="Hamilton" required maxlength="80"></label><label style="flex:1 1 160px">Highest price ($)<input id="cap" inputmode="decimal" value="5000000"></label><button id="find" style="align-self:end">Search with Claude</button></form>
+  <p id="findState" class="soft small" role="status">Searches public listings and adds nothing until you choose it.</p>
+  <div id="found"></div>
+  <h2>Rules for the loop</h2><p class="soft small">You both share these.</p><div class="grid" id="rules"></div>
+  <details><summary>What the loop did</summary><ul id="log" class="small"></ul></details>
+</section>
+
+<section id="whereView" hidden>
+  <h1>Where to buy</h1>
   <p id="hurdle"></p>
   <p>London and Kitchener-Waterloo come closest. Published yields for industrial buildings are about 6.0% to 6.75% in London and 5.75% to 6.5% in Kitchener-Waterloo (CBRE, third quarter of 2026, as quoted by other sites). Around Toronto, including Burlington, Oakville and Mississauga, they are about 5.1% to 5.5% (Avison Young, same period), so most buildings there need a bigger down payment.</p>
 <p>The city alone does not decide it. The London and St. Catharines buildings on this list are priced too high for their rent, and a small unit in Burlington passes. In a smaller city, an empty unit can also take longer to fill.</p>
   <p>The US listings show higher yields, about 6% to 8.7%. But as Canadians you would usually get a smaller loan at a higher rate, pay US tax and file there, and carry the exchange-rate risk. Speak to a cross-border tax adviser before any US offer.</p>
-  <h2>Rules for the loop</h2><p class="soft small">You both share these.</p><div class="grid" id="rules"></div>
-  <details><summary>What the loop did</summary><ul id="log" class="small"></ul></details>
-  <h3>Find more for sale</h3>
-  <form id="finder" class="row"><label style="flex:1 1 220px">City or area<input id="city" value="Hamilton" required maxlength="80"></label><label style="flex:1 1 160px">Highest price ($)<input id="cap" inputmode="decimal" value="5000000"></label><button id="find" style="align-self:end">Search with Claude</button></form>
-  <p id="findState" class="soft small" role="status">Searches public listings and adds nothing until you choose it.</p>
-  <div id="found"></div>
 </section>
 
 <section id="detail" hidden>
-  <a href="#" class="small">All properties</a>
-  <div class="row top" style="margin-top:10px"><div><h1 id="dName"></h1><p id="dSub" class="soft"></p></div><button id="model" class="main">Excel: full 10-year model</button></div>
+  <div class="row top"><div><h1 id="dName"></h1><p id="dSub" class="soft"></p></div><button id="model" class="main">Excel: full 10-year model</button></div>
   <div class="hero"><div class="key"><b id="kNum"></b><span id="kCap"></span></div><div><h2 id="vTitle"></h2><p id="vText"></p></div></div>
+  <div id="see"></div>
   <div id="nextBox"><h2 id="dNext"></h2><p id="dWhy"></p><div class="row" id="dButtons"></div></div>
-  <dl id="facts"></dl><h3>Checks</h3><table class="sums" id="checks"></table>
+  <dl id="facts"></dl><details><summary>All checks and figures</summary><div class="two"><table class="sums" id="checks"></table><table class="sums" id="more"></table></div></details>
   <div id="rentBlock"><h2>Rent roll</h2><p class="soft small">Use yearly amounts. Net rent is rent before the tenant's share of taxes, insurance and maintenance.</p><div id="tenants"></div>
   <div class="row" style="margin-top:12px"><button id="addTenant">Add a tenant</button><button id="askList">Copy a request to the broker</button></div>
   <details><summary>Paste or upload a rent roll</summary><label>Paste rows from Excel, or any text from the broker<textarea id="paste"></textarea></label>
@@ -82,19 +103,21 @@ details{margin:12px 0}summary{cursor:pointer;min-height:44px;display:flex;align-
   <div class="two"><div><h2>Cash needed to buy</h2><table class="sums" id="cash"></table><p class="small soft" id="hst"></p></div><div><h2>Income in a year</h2><table class="sums" id="noi"></table></div></div>
   <div id="debtBlock"><h2>Can it pay off its own debt?</h2><p id="payText"></p><div class="chart" id="chart"></div>
   <h3>If something goes wrong</h3><table class="sums" id="stress"></table>
-  <h3>Rent already under lease, compared with loan payments</h3><p class="small soft">Assumes no tenant renews and no space is let again.</p><div class="chart" id="leaseChart"></div></div>
-  <h2>Numbers behind the answer</h2><p class="soft small">Starting values are our assumptions. Replace them with real quotes.</p><div class="grid" id="inputs"></div>
-  <h2>Research</h2><div class="row"><button id="research">Research this property with Claude</button><a id="link" target="_blank" rel="noopener">Open the listing</a></div><p class="soft small" id="resState" role="status"></p><div id="answer"></div><ul id="sources" class="small"></ul>
+  <h3>Rent already under lease</h3><p class="small soft">Compared with loan payments. Assumes no tenant renews and no space is let again.</p><div class="chart" id="leaseChart"></div></div>
+  <details class="big"><summary>Change the loan, costs and building details</summary><p class="soft small">Starting values are our assumptions. Replace them with real quotes.</p><div class="grid" id="inputs"></div></details>
+  <h2>Research</h2><div class="row"><button id="research">Research this property with Claude</button></div><p class="soft small" id="resState" role="status"></p><div id="answer"></div><ul id="sources" class="small"></ul>
   <h2>Our notes</h2><label>Notes for both of us<textarea id="notes" maxlength="6000"></textarea></label>
   <div class="row" style="margin-top:14px"><label>Status<select id="status"><option>Looking</option><option>Asked the broker</option><option>Visit</option><option>Offer</option><option>Passed</option></select></label></div>
   <p style="margin-top:20px"><button class="plain bad" id="remove">Remove this property</button> <span id="sure" hidden>Remove it for both of you? <button id="yes">Remove</button> <button id="no">Keep</button></span></p>
 </section>
-<p class="small soft" style="margin-top:48px">This page helps you compare. It is not an appraisal, a loan offer or legal advice. Listing facts were found by web search and have not been checked with brokers.</p>
+<p class="small soft" style="margin-top:48px">This page helps you compare. It is not an appraisal, a loan offer or legal advice. Listing facts were found by web search and have not been checked with brokers. Map data: OpenStreetMap contributors, GeoNames and US Census.</p>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js" defer></script>
 <script>/*UNDERWRITE*/</script>
 <script>/*ENGINE*/</script>
 <script>/*WORKBOOK*/</script>
+<script>/*MAPDATA*/</script>
+<script>/*MAP*/</script>
 <script>
 const $ = (id) => document.getElementById(id), U = Underwrite;
 const usd = (v) => (v < 0 ? "-$" : "$") + Math.abs(Math.round(v)).toLocaleString("en-CA");
@@ -129,39 +152,55 @@ async function saveRules(patch) {
   rules = { ...rules, ...patch }; render(); clearTimeout(rulesTimer);
   rulesTimer = setTimeout(async () => { rulesTimer = 0; if (db && canWrite) try { await db.doc("engine/main").set(structuredClone(rules)); } catch { notice("The rules were not saved. You may only have permission to view."); } }, 600);
 }
+const see = (p, few) => el("div", { className: "see" }, ...Engine.places(p).filter((x, k) => !few || !k || /^Map/.test(x.label)).map((x) => (few ? { ...x, label: /^Map/.test(x.label) ? "Map" : "See listing" } : x)).map((x) => el("a", { href: x.url, target: "_blank", rel: "noopener", textContent: x.label })));
 const nextOf = (p) => Engine.step(p, rules, learned.cut, local());
 function render() {
   learned = Engine.learn([...props.values()], rules);
   const id = decodeURIComponent(location.hash.slice(1)), p = props.get(id);
-  open = p ? id : null; $("home").hidden = !!p; $("detail").hidden = !p;
+  open = p ? id : null; const view = p ? "" : { "find-more": "find", "where-to-buy": "where" }[id] || "list";
+  $("detail").hidden = !p; $("home").hidden = view !== "list"; $("findView").hidden = view !== "find"; $("whereView").hidden = view !== "where";
+  document.querySelectorAll("[data-view]").forEach((a) => (a.dataset.view === view ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
   if (p) detail(p); else home();
 }
 
+let city = "";
+const pick = (name) => { city = city === name ? "" : name; home(); };
+function maps(every) {
+  const groups = new Map(), lost = new Set();
+  for (const { p, a } of every) { const at = PropertyMap.locate(p); if (!at) { if (p.city) lost.add(p.city); continue; } const g = groups.get(p.city) || { name: p.city, at, us: Engine.isUS(p), count: 0, good: false }; g.count++; if (a.state === "pass" && p.status !== "Passed") g.good = true; groups.set(p.city, g); }
+  const all = [...groups.values()], ca = all.filter((g) => !g.us), us = all.filter((g) => g.us);
+  $("maps").hidden = !all.length; $("mapCaBox").hidden = !ca.length; $("mapUsBox").hidden = !us.length; $("maps").classList.toggle("one", !ca.length || !us.length);
+  const focus = document.activeElement?.closest?.(".pin")?.getAttribute("aria-label");
+  if (!$("home").hidden) { if (ca.length) PropertyMap.draw($("mapCa"), false, ca, city, pick); if (us.length) PropertyMap.draw($("mapUs"), true, us, city, pick); }
+  if (focus) [...document.querySelectorAll(".pin")].find((g) => g.getAttribute("aria-label") === focus)?.focus();
+  $("mapNote").textContent = all.length ? "Yellow means at least one property there passes the lender test. Choose a city to see its properties. Markers show the city, so use the Map link for the exact address." + (lost.size ? ` Not on the map: ${[...lost].join("; ")}.` : "") : "";
+}
 function home() {
-  const all = [...props.values()], cities = [...new Set(all.map((p) => p.city).filter(Boolean))].sort(), was = $("where").value, R = Engine.rules(rules);
-  if ($("where").dataset.key !== cities.join()) { $("where").replaceChildren(el("option", { value: "", textContent: "All locations" }), ...cities.map((c) => el("option", { textContent: c }))); $("where").value = cities.includes(was) ? was : ""; $("where").dataset.key = cities.join(); }
+  const all = [...props.values()], R = Engine.rules(rules); if (city && !all.some((p) => p.city === city)) city = "";
   const by = $("order").value;
   const inCad = (x, v) => v * (Engine.isUS(x.p) ? R.usdCad : 1);
   const rank = (x) => (by === "next" ? x.s.rank * 100 - (x.s.dscr ?? 0) : by === "dscr" ? -(x.a.dscr ?? -1) : (by === "cash" ? x.s.cash : inCad(x, x.p.price)) || Infinity) + (x.p.status === "Passed" && x.s.stage === "Watch" ? 1e12 : 0);
-  const rows = all.filter((p) => !$("where").value || p.city === $("where").value).map((p) => { const s = nextOf(p); return { p, s, a: s.a }; }).sort((x, y) => rank(x) - rank(y));
-  const ok = rows.filter((x) => x.a.state === "pass").length, unknown = rows.filter((x) => x.a.state === "rent" || x.a.state === "price").length;
-  $("summary").textContent = !ready ? "" : rows.length ? `${rows.length} properties. ${ok} ${ok === 1 ? "passes" : "pass"} the lender test on the rent we have. ${unknown} ${unknown === 1 ? "needs" : "need"} a rent roll or price before we can say.` : "No properties yet. Add one, or search below.";
-  const first = rows.find((x) => x.s.rank < 6);
-  $("nextKey").parentElement.hidden = !ready; $("nextDo").textContent = first ? first.s.action : "Run the loop"; $("nextFor").replaceChildren(...(first ? [el("a", { href: "#" + encodeURIComponent(first.p.id), textContent: first.p.name }), `, ${first.p.city}. ${first.s.why}`] : ["Nothing is waiting for you."]));
+  const every = all.map((p) => { const s = nextOf(p); return { p, s, a: s.a }; }).sort((x, y) => rank(x) - rank(y)), rows = every.filter((x) => !city || x.p.city === city);
+  const ok = every.filter((x) => x.a.state === "pass").length, unknown = every.filter((x) => x.a.state === "rent" || x.a.state === "price").length;
+  $("summary").textContent = !ready ? "" : every.length ? `${every.length} properties. ${ok} ${ok === 1 ? "passes" : "pass"} the lender test on the rent we have. ${unknown} ${unknown === 1 ? "needs" : "need"} a rent roll or price before we can say.` : "No properties yet. Add one, or search under Find more.";
+  const first = every.find((x) => x.s.rank < 6);
+  $("nextKey").hidden = !ready || !every.length; $("nextDo").textContent = first ? `Next: ${first.s.action.charAt(0).toLowerCase()}${first.s.action.slice(1)}.` : "Nothing is waiting for you."; $("nextFor").replaceChildren(...(first ? [el("a", { href: "#" + encodeURIComponent(first.p.id), textContent: first.p.name }), `, ${first.p.city}.`] : []));
+  maps(every); $("listTitle").textContent = city || "All properties"; $("showAll").hidden = !city;
   $("loopText").textContent = `Claude looks for new listings, checks prices on old ones, and sorts what to do next. You ask brokers for documents. Advertised income is cut by ${Math.round(learned.cut * 100)}% ` + (learned.from >= 2 ? `because that is what ${learned.from} checked properties showed.` : "until two properties are checked against real rent rolls. Then it uses the real difference.");
   $("lastRun").textContent = R.log[0] ? "Last run " + R.log[0].on : "Not run yet"; $("run").disabled = runs || !sampler;
   const what = { Screen: "price or rent is missing", Verify: "rent is not proven yet", Decide: "offer or pass", Watch: "passed, price still checked" };
-  $("stages").replaceChildren(...Object.entries(what).map(([k, t]) => el("li", {}, el("b", { textContent: rows.filter((x) => x.s.stage === k).length }), k, el("small", { textContent: t }))));
+  $("stages").replaceChildren(...Object.entries(what).map(([k, t]) => el("li", {}, el("b", { textContent: every.filter((x) => x.s.stage === k).length }), k, el("small", { textContent: t }))));
   $("log").replaceChildren(...(R.log.length ? R.log : [{ on: "", text: "Nothing yet." }]).map((x) => el("li", { textContent: (x.on ? x.on + ": " : "") + x.text })));
   ruleFields(R);
   $("list").replaceChildren(...rows.map(({ p, a, s }) => {
     const over = R.cash && s.cash > R.cash, us = Engine.isUS(p) ? "US" : "", label = (t) => el("span", { className: "label soft small", textContent: t + " " });
-    return el("li", {}, el("a", { href: "#" + encodeURIComponent(p.id), className: p.status === "Passed" ? "gone" : "" },
-      el("span", {}, el("span", { className: "name", textContent: p.name }), el("small", { textContent: [p.city, p.type, p.status !== "Looking" && p.status].filter(Boolean).join(", ") })),
+    const word = { pass: a.estimate ? "Passes, rent not proven" : "Passes", thin: "Below the lender test", fail: "Rent does not cover it" }[a.state];
+    return el("li", { className: p.status === "Passed" ? "gone" : "" },
+      el("div", {}, el("a", { className: "name", href: "#" + encodeURIComponent(p.id), textContent: p.name }), el("small", { textContent: [p.city, p.type, p.status !== "Looking" && p.status].filter(Boolean).join(", ") }), see(p, true)),
       el("span", { className: "num" }, label("Price"), a.hasPrice ? us + short(p.price) : "Unknown"),
       el("span", { className: "num" + (over ? " bad" : "") }, label("Cash"), a.hasPrice ? us + short(a.cash) : "Unknown", ...(over ? [el("small", { textContent: "More than you have" })] : [])),
-      el("span", { className: "num" }, label("Coverage"), a.dscr != null ? times(a.dscr) : "Unknown", ...(a.dscr != null && a.estimate ? [el("small", { textContent: "Unchecked rent" })] : [])),
-      el("span", { textContent: s.action }, el("small", { className: a.state === "fail" ? "bad" : "", textContent: verdict(a) }))));
+      el("span", { className: "num" }, label("Coverage"), a.dscr != null ? times(a.dscr) : "Unknown", ...(word ? [el("small", { className: a.state, textContent: word })] : [])),
+      el("span", { textContent: s.action }));
   }));
   const d = U.DEFAULTS.fin, need = d.target * (d.ltv / 100) * 12 * U.payment(1, d.rate, d.amort);
   $("hurdle").textContent = `With a ${d.ltv}% loan at ${d.rate}%, paid off over ${d.amort} years, a building must earn about ${(need * 100).toFixed(1)}% of its price each year, after costs, to give the lender ${d.target}x coverage. A location is good for you when buildings there earn more than that.`;
@@ -204,12 +243,13 @@ function detail(p) {
     price: "Ask the broker for the price." + (a.hasRent ? ` On this rent, the most you could pay and still pass is ${usd(a.maxPrice)}.` : ""),
     rent: a.hasPrice ? `To pass, the building must earn ${usd(a.noiNeeded)} a year after costs. Ask the broker for the rent roll.` : "",
     pass: has ? `After every cost and the loan, about ${usd(a.cashFlow)} a year is left.${claim}` : "",
-    thin: has ? `About ${usd(a.cashFlow)} a year is left after the loan. The price would need to be ${usd(a.maxPrice)} to pass the lender test.${claim}` : "",
-    fail: has ? `You would add about ${usd(-a.cashFlow)} a year of your own money. The price would need to be ${usd(a.maxPrice)} to pass the lender test.${claim}` : "",
+    thin: has ? `About ${usd(a.cashFlow)} a year is left after the loan.${claim}` : "",
+    fail: has ? `You would add about ${usd(-a.cashFlow)} a year of your own money.${claim}` : "",
   }[a.state];
-  const facts = [["Cash needed", a.hasPrice && usd(a.cash)], ["In Canadian dollars", foreign && a.hasPrice && usd(s.cash)], ["Loan", a.hasPrice && usd(a.loan)], ["Loan payments a year", a.hasPrice && usd(a.debt)], ["Net income a year (NOI)", a.hasRent && usd(inc.noi)], ["Cap rate", has && (a.capRate * 100).toFixed(2) + "%"], ["Yearly return on your cash", has && (a.cashReturn * 100).toFixed(1) + "%"], ["Highest price that passes", a.hasRent && a.maxPrice != null && usd(a.maxPrice)], ["Income that must come in to break even", has && Math.round(a.breakEven * 100) + "%"]].filter((x) => x[1]);
+  const facts = [["Cash needed", a.hasPrice && usd(a.cash)], ["In Canadian dollars", foreign && a.hasPrice && usd(s.cash)], ["Left each year after the loan", has && usd(a.cashFlow)], ["Loan payments a year", a.hasPrice && usd(a.debt)], ["Highest price that works", s.offer && usd(s.offer)]].filter((x) => x[1]);
   $("facts").replaceChildren(...facts.map(([t, v]) => el("div", {}, el("dt", { textContent: t }), el("dd", { textContent: v }))));
   const table = (id, rows) => $(id).replaceChildren(el("tbody", {}, ...rows.map(([t, v, total]) => el("tr", { className: total ? "total" : "" }, el("th", { scope: "row", textContent: t }), el("td", { textContent: v })))));
+  table("more", [["Loan", a.hasPrice && usd(a.loan)], ["Net income a year (NOI)", a.hasRent && usd(inc.noi)], ["Cap rate", has && (a.capRate * 100).toFixed(2) + "%"], ["Yearly return on your cash", has && (a.cashReturn * 100).toFixed(1) + "%"], ["Income that must come in to break even", has && Math.round(a.breakEven * 100) + "%"]].filter((x) => x[1]));
   table("cash", a.hasPrice ? [...Object.entries(a.use).map(([t, v]) => [t, usd(v)]), ["Total cash needed", usd(a.cash), true]] : [["Add a price first", ""]]);
   $("hst").textContent = foreign ? "Closing costs differ by state and are not included in full. US income tax, state tax and withholding when you sell are also not included." : a.hasPrice ? `HST of 13% (${usd(a.hst)}) can apply to commercial property. A buyer registered for HST can usually report it without paying it at closing. Ask an accountant before you make an offer.` : "";
   table("noi", a.hasRent ? [["Net rent", usd(inc.rent)], ["Costs paid by tenants", usd(inc.recov)], [`Empty space (${f.exp.vacPct}%)`, usd(-inc.vacancy)], ["Taxes, insurance, upkeep and repair savings", usd(-inc.fixed)], [`Management (${f.exp.mgmtPct}%)`, usd(-inc.mgmt)], ["Net operating income (NOI)", usd(inc.noi), true]] : [["Add the rent roll first", ""]]);
@@ -224,7 +264,7 @@ function detail(p) {
     for (let n = $("leaseChart"), k = 0; k < 3; k++, n = n.previousElementSibling) n.hidden = !lease;
     if (lease) drawLease(a);
   }
-  $("link").hidden = !/^https:\/\//.test(p.link || ""); if (!$("link").hidden) $("link").href = p.link;
+  $("see").replaceChildren(see(p)); if (!$("see").textContent) $("see").textContent = "No link yet. Add one under \"Change the loan, costs and building details\".";
   $("answer").textContent = p.research?.text || ""; $("sources").replaceChildren(...(p.research?.sources || []).filter((s) => /^https?:\/\//.test(s.url)).map((s) => el("li", {}, el("a", { href: s.url, target: "_blank", rel: "noopener", textContent: s.title || s.url }))));
   if ($("resState").dataset.busy !== "1") $("resState").textContent = p.research ? `Written by Claude on ${p.research.on}. Check it before you rely on it.` : "";
   $("research").hidden = !sampler;
@@ -280,10 +320,10 @@ function fields(p, f, a) {
 
 const newId = (name) => (name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "property") + "-" + Math.random().toString(36).slice(2, 7);
 function create(p) { const id = newId(p.name); props.set(id, { id, status: "Looking", tenants: [], notes: "", ...p }); change(id, () => {}); return id; }
-$("add").onclick = () => { location.hash = create({ name: "New property", city: "", type: "", price: null, sf: null }); setTimeout(() => document.querySelector('[data-path="name"]')?.focus(), 50); };
+$("add").onclick = () => { location.hash = create({ name: "New property", city: "", type: "", price: null, sf: null }); setTimeout(() => { document.querySelector("details.big").open = true; document.querySelector('[data-path="name"]')?.focus(); }, 50); };
 $("addTenant").onclick = () => change(open, (p) => (p.tenants = [...(p.tenants || []), { tenant: "", sf: null, rent: null, recov: null, end: null, basis: "guess" }]));
 $("notes").oninput = () => change(open, (p) => (p.notes = $("notes").value)); $("status").onchange = () => setStatus(open, $("status").value);
-$("where").onchange = $("order").onchange = home;
+$("order").onchange = home; $("showAll").onclick = () => pick(city);
 $("remove").onclick = () => ($("sure").hidden = false); $("no").onclick = () => ($("sure").hidden = true);
 $("yes").onclick = async () => { const id = open; clearTimeout(pending.get(id)); pending.delete(id); try { if (db) await db.doc("properties/" + id).delete(); props.delete(id); location.hash = ""; render(); } catch { notice("It was not removed. You may only have permission to view."); } };
 $("askList").onclick = async () => {
@@ -318,9 +358,9 @@ $("research").onclick = async () => {
   } catch (e) { $("resState").textContent = problem(e); $("resState").dataset.busy = ""; } finally { $("research").disabled = false; }
 };
 async function search(place, cap) {
-  const r = await sampler.json(`Search the web for commercial properties for sale now in or near ${place}${/,\s*[A-Z]{2}$/.test(place) ? ", United States" : ", Ontario, Canada"}, priced up to ${usd(cap)}. Prefer buildings with several tenants (shops, food, medical, services) and published rent or net income. Reply with JSON only: {"properties":[{"name":street address,"city":string,"country":"CA"|"US","type":string,"price":number|null,"sf":number|null,"netIncome":published yearly net income|null,"url":listing page address,"note":one plain sentence}]}. At most 8. Only include listings you found on a page, with that page's address. Use null for anything not published. Never estimate.`, { webSearch: true });
-  return (Array.isArray(r?.properties) ? r.properties : []).filter((x) => x && text(x.name, 120) && /^https:\/\//.test(x.url || "")).slice(0, 8)
-    .map((x) => ({ name: text(x.name, 120), city: text(x.city, 60), country: x.country === "US" ? "US" : "CA", type: text(x.type, 60), price: amount(x.price), sf: amount(x.sf), income: amount(x.netIncome), link: text(x.url, 400), note: text(x.note, 400) }));
+  const r = await sampler.json(`Search the web for commercial properties for sale now in or near ${place}${/,\s*[A-Z]{2}$/.test(place) ? ", United States" : ", Ontario, Canada"}, priced up to ${usd(cap)}. Prefer buildings with several tenants (shops, food, medical, services) and published rent or net income. Reply with JSON only: {"properties":[{"name":street address,"city":string,"country":"CA"|"US","type":string,"price":number|null,"sf":number|null,"netIncome":published yearly net income from rent|null,"capRate":published cap rate in percent|null,"url":address of that property's own listing page,"note":one plain sentence}]}. At most 8. Only include listings that have their own page, and give that page's address, never a page of search results. netIncome is rent the building earns. Never use the profit or sales of a business inside it. Use null for anything not published. Never estimate.`, { webSearch: true });
+  return (Array.isArray(r?.properties) ? r.properties : []).filter((x) => x && text(x.name, 120) && Engine.ownPage(x.url)).slice(0, 8)
+    .map((x) => ({ name: text(x.name, 120), city: text(x.city, 60), country: x.country === "US" ? "US" : "CA", type: text(x.type, 60), price: amount(x.price), sf: amount(x.sf), income: amount(x.netIncome) || (amount(x.price) && x.capRate > 0 && x.capRate < 20 ? Math.round((x.price * x.capRate) / 100) : null), link: text(x.url, 400), note: text(x.note, 400) }));
 }
 const addFound = ({ income, note, ...x }) => create({ ...x, notes: note, tenants: income ? [{ tenant: "All tenants (income in listing)", sf: x.sf, rent: income, recov: 0, end: null, basis: "listing" }] : [] });
 /** One turn: look again at the three oldest, then search the next place on the list. A person confirms every price change. */
@@ -371,7 +411,7 @@ async function saveBook(button, make, name) {
 }
 $("excel").onclick = () => saveBook($("excel"), () => Workbook.budget(ExcelJS, [...props.values()].filter((p) => p.status !== "Passed"), Engine.rules(rules).usdCad), "property-comparison.xlsx");
 $("model").onclick = () => { const p = props.get(open), a = U.assess(p); if (a.dscr == null || !(a.capRate > 0) || !U.fill(p).fin.ltv || U.fill(p).fin.term >= U.fill(p).fin.amort) return notice("The full model needs a price, rent that is higher than costs, and a loan term shorter than the years to pay it off."); saveBook($("model"), () => Workbook.fullModel(ExcelJS, p, local(), Engine.rules(rules).usdCad), p.id + "-model.xlsx"); };
-let wide = innerWidth; addEventListener("resize", () => { if (innerWidth !== wide) { wide = innerWidth; if (open) render(); } });
+let wide = innerWidth; addEventListener("resize", () => { if (innerWidth !== wide) { wide = innerWidth; render(); } });
 addEventListener("hashchange", () => { render(); scrollTo(0, 0); notice(""); });
 
 (async () => {

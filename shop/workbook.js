@@ -63,6 +63,8 @@
     line("key", "Key", null, (p, a, x, i) => "P" + (i + 1));
     line("name", "Property", null, (p) => p.name, true);
     line("city", "Location", null, (p) => p.city || "");
+    line("link", "Listing page", null, () => null);
+    list.forEach((p, i) => { const u = p.links?.[0]?.url || p.link, c = ws.getCell(col(i + 1) + ROW.link); c.fill = undefined; if (/^https:\/\//.test(u || "")) { c.value = { text: "Open listing", hyperlink: u }; c.font = font({ underline: true, color: { argb: "FF0563C1" } }); } });
     line("cur", "Currency", null, (p) => (us(p) ? "USD" : "CAD"));
     line("price", "Price ($)", MONEY, (p) => p.price ?? null);
     line("sf", "Building size (sq ft)", "#,##0", (p) => p.sf ?? null);
