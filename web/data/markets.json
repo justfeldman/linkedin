@@ -1,0 +1,23 @@
+[
+{"id":"gta","name":"Greater Toronto Area"},
+{"id":"gta-west","name":"GTA West","parent_id":"gta"},
+{"id":"gta-central","name":"GTA Central","parent_id":"gta"},
+{"id":"gta-north","name":"GTA North","parent_id":"gta"},
+{"id":"gta-east","name":"GTA East","parent_id":"gta"},
+{"id":"mississauga","name":"Mississauga","parent_id":"gta-west"},
+{"id":"brampton","name":"Brampton","parent_id":"gta-west"},
+{"id":"oakville","name":"Oakville","parent_id":"gta-west"},
+{"id":"burlington","name":"Burlington","parent_id":"gta-west"},
+{"id":"milton","name":"Milton","parent_id":"gta-west"},
+{"id":"caledon","name":"Caledon","parent_id":"gta-west"},
+{"id":"halton-hills","name":"Halton Hills","parent_id":"gta-west"},
+{"id":"vaughan","name":"Vaughan","parent_id":"gta-north"},
+{"id":"markham","name":"Markham","parent_id":"gta-north"},
+{"id":"richmond-hill","name":"Richmond Hill","parent_id":"gta-north"},
+{"id":"etobicoke","name":"Etobicoke","parent_id":"gta-central"},
+{"id":"north-york","name":"North York","parent_id":"gta-central"},
+{"id":"scarborough","name":"Scarborough","parent_id":"gta-central"},
+{"id":"whitby","name":"Whitby","parent_id":"gta-east"},
+{"id":"oshawa","name":"Oshawa","parent_id":"gta-east"},
+{"id":"pickering","name":"Pickering","parent_id":"gta-east"}
+]
