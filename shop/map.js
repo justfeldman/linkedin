@@ -29,7 +29,7 @@
   function label(ms, w, h) {
     const boxes = ms.map((m) => [m.x - 14, m.y - 14, m.x + 14, m.y + 14]), hit = (b) => b[0] < 2 || b[2] > w - 2 || b[1] < 2 || b[3] > h - 2 || boxes.some((o) => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1]);
     for (const m of ms) {
-      m.text = m.name.replace(/, [A-Z]{2}$/, ""); const t = m.text.length * 7.1 + 4;
+      m.text = m.name.replace(/, [A-Z]{2}$/, ""); const t = m.text.length * 6.5 + 4;
       const sides = [[m.x + 18, m.y + 5, "start"], [m.x - 18, m.y + 5, "end"], [m.x, m.y - 18, "middle"], [m.x, m.y + 30, "middle"], [m.x + 14, m.y - 18, "end"], [m.x + 14, m.y + 30, "end"], [m.x - 14, m.y - 18, "start"], [m.x - 14, m.y + 30, "start"]];
       const box = ([x, y, a]) => { const l = a === "start" ? x : a === "end" ? x - t : x - t / 2; return [l, y - 12, l + t, y + 4]; };
       m.label = sides.find((s) => !hit(box(s))) || null; if (m.label) boxes.push(box(m.label));
