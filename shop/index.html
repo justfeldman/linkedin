@@ -24,7 +24,7 @@
   <p class="over credit">© OpenStreetMap contributors, Overture Maps, GeoNames</p>
 </section>
 <section id="panel">
-<nav id="tabs" aria-label="Views"><a href="#" data-view="map">Map</a><a href="#people" data-view="people">Relationships</a><a href="#value" data-view="value">Underwriting</a><a href="#areas" data-view="areas">Market</a><a href="#list" data-view="list">Properties</a><button id="fold" type="button">Bigger map</button></nav>
+<nav id="tabs" aria-label="Views"><a href="#" data-view="map">Map</a><a href="#people" data-view="people">Relationships</a><a href="#value" data-view="value">Underwriting</a><a href="#pitch" data-view="pitch">Pitch</a><a href="#areas" data-view="areas">Market</a><a href="#list" data-view="list">Properties</a><button id="fold" type="button">Bigger map</button></nav>
 <div id="views">
 <section id="mapView">
   <div id="chips" class="row"></div>
@@ -55,6 +55,18 @@
   <p class="small soft">Email rules in Canada: write to one person at a time, about their own work or listing. Say who you are and how to reach you. Stop when they ask. An address counts only if that person or firm published it themselves. See the <a href="https://crtc.gc.ca/eng/com500/guide.htm" target="_blank" rel="noopener">CRTC guide</a>. This is not legal advice.</p>
 </section>
 <section id="valueView" hidden><h2 class="hide">Underwriting</h2><div id="valueBody"></div></section>
+<section id="pitchView" hidden>
+  <h2>Make a pitch</h2><p>Choose a property. You get an editable PowerPoint, a detailed PDF and a check report. All three use the same figures.</p>
+  <div class="row"><label>Property<select id="ptWhich"></select></label><button id="ptMake" class="main">Generate Investment Package</button></div>
+  <p id="ptState" role="status"></p><div id="ptFiles" class="row"></div>
+  <div id="ptReady"></div>
+  <details id="ptPics"><summary>Photos</summary><p class="small soft">Maps are drawn for you. Add photos you took, or photos the owner lets you use. A listing's photos usually belong to the broker, so ask first. Photos stay on this device until you close the page.</p>
+    <form id="ptPhoto" class="grid"><label>Photo<input type="file" id="ptFile" accept="image/png,image/jpeg" required></label><label>It shows<select id="ptRole"><option value="property">The property</option><option value="area">The neighbourhood</option><option value="property2">Inside, or a tenant</option></select></label><label>Who took it, and where it is from<input id="ptCredit" required maxlength="160"></label><label class="tick"><input type="checkbox" id="ptSure" required>I checked that this is the right place and we may use it</label><button>Add the photo</button></form><div id="ptShown" class="row"></div></details>
+  <details><summary>Add a property from Excel or a broker's PDF</summary><div class="row"><button id="ptBlank">Get the blank Excel sheet</button><label>Filled-in Excel sheet<input type="file" id="ptExcel" accept=".xlsx"></label><label id="ptPdfWrap">Broker's PDF<input type="file" id="ptPdf" accept="application/pdf"></label></div><p id="ptInState" class="small" role="status"></p><div id="ptIn"></div></details>
+  <details><summary>Use our own PowerPoint template</summary><p class="small soft">The words, tables and pictures you choose are changed. The rest of the template stays as it is, and your file is never written over. To match things without help, name them in PowerPoint (Home, Arrange, Selection Pane): "Rent roll", "NOI", "Asking price", "Property photo". You can also type {{noi}} or {{price}} in a sentence.</p><label>Your template<input type="file" id="ptTpl" accept=".pptx"></label><p id="ptTplState" role="status"></p><div id="ptMap" class="wide"></div><div id="ptTplOut"></div></details>
+  <h3>Compare every property</h3><div class="row"><button id="ptAll">Make the comparison PowerPoint</button></div><p id="ptAllState" class="small" role="status"></p>
+  <h3>Saved versions</h3><div id="ptOld"></div>
+</section>
 <section id="areasView" hidden>
   <h2>Market</h2><p>Benchmarks use market data only: approved sales, leases, listings and published cap rates. Your own values are kept apart and never enter them.</p><p id="learnNote" class="note" role="status"></p>
   <div id="waiting"><h3 id="waitTitle"></h3><p class="small soft">These count for nothing until you approve them. Open the source first.</p><div id="waitList"></div></div>
@@ -76,7 +88,7 @@
   <ul class="list" id="list"></ul>
 </section>
 <section id="detail" hidden>
-  <div class="row top"><div><h2 id="dName"></h2><p id="dSub" class="soft"></p></div><button id="model" class="main">Excel: full 10-year model</button></div>
+  <div class="row top"><div><h2 id="dName"></h2><p id="dSub" class="soft"></p></div><div class="row"><button id="package" class="main">Generate Investment Package</button><button id="model">Excel: full 10-year model</button></div></div>
   <div class="hero"><div class="key"><b id="kNum"></b><span id="kCap"></span></div><div><h2 id="vTitle"></h2><p id="vText"></p></div></div>
   <p id="worthLine"></p>
   <div id="see"></div>
@@ -102,7 +114,7 @@
 </section>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js" defer></script>
-<script src="underwrite.js"></script><script src="value.js"></script><script src="book.js"></script><script src="engine.js"></script><script src="workbook.js"></script><script src="map.js"></script>
-<script src="app.js"></script><script src="market.js"></script>
+<script src="underwrite.js"></script><script src="value.js"></script><script src="book.js"></script><script src="engine.js"></script><script src="workbook.js"></script><script src="map.js"></script><script src="package.js"></script><script src="snap.js"></script><script src="deck.js"></script><script src="memo.js"></script><script src="template.js"></script><script src="intake.js"></script>
+<script src="app.js"></script><script src="market.js"></script><script src="pitch.js"></script>
 </body>
 </html>

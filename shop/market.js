@@ -1,5 +1,5 @@
 /* The map page: pins, the market model, underwriting, people and email, and questions to Claude. app.js holds the property pages . */
-let base = { properties: [], sales: [], rents: [], caps: [], searches: [], shops: [], events: [] }, book = { ids: new Set() }, live = { sales: new Map(), rents: new Map(), people: new Map(), searches: new Map(), events: new Map() }, voice = {};
+let base = { properties: [], sales: [], rents: [], caps: [], searches: [], shops: [], events: [] }, book = { ids: new Set() }, live = { sales: new Map(), rents: new Map(), people: new Map(), searches: new Map(), events: new Map(), packages: new Map() }, voice = {};
 let M = Value.model({ props: [], sales: [], rents: [], caps: [] }), map = null, world = null, sel = null, group = [], said = [], learnedNote = "", busy = false;
 const streets = [], fresh = new Set(), F = { show: "psf", kind: "", sale: true, sold: true, shops: true, recent: false, test: null };
 const pct = (v, d = 0) => (v == null ? "" : (v * 100).toFixed(d) + "%"), sq = (v) => (v == null ? "Unknown" : usd(v)), sign = (v) => (v > 0 ? "+" : "") + Math.round(v * 100) + "%";
@@ -319,7 +319,7 @@ function route(id, p) {
   if (p) { sel = id; group = []; if (recent[0] !== id) seen(id); detail(p); const t = Value.three(p, M); $("worthLine").replaceChildren(t.worth ? worthWords(t) + " " : "We cannot value it yet. ", link("See the underwriting", "value")); if (route.last !== id) focusOn(id); }
   else home();
   route.last = p ? id : null; const at = p ? "" : VIEWS.includes(id) ? id : "map";
-  if (at === "value") valueView(); if (at === "areas") areasView(); if (at === "people" && !(document.activeElement?.closest?.("#writer") && document.activeElement.tagName === "TEXTAREA")) peopleView(); if (at === "ask") askView();
+  if (at === "value") valueView(); if (at === "areas") areasView(); if (at === "pitch") Pitch.view(); if (at === "people" && !(document.activeElement?.closest?.("#writer") && document.activeElement.tagName === "TEXTAREA")) peopleView(); if (at === "ask") askView();
   $("askGo").disabled = busy; controls(); calc(); chips(); drawPins(); measureUp(); inView(); card();
 }
 let folded = null; const setFold = (v) => { folded = v; $("app").classList.toggle("fold", !!v); $("fold").textContent = v ? "Show the page" : "Bigger map"; $("fold").setAttribute("aria-expanded", String(!v)); };
@@ -368,5 +368,5 @@ function lay() {
   db.doc("engine/main").onSnapshot((s) => { if (!rulesTimer) { rules = s.exists ? structuredClone(s.data()) : {}; render(); } }, () => {});
   db.doc("engine/voice").onSnapshot((s) => { voice = s.exists ? structuredClone(s.data()) : {}; if (!mail.state) mail.body = ""; render(); }, () => {});
   db.collection("properties").onSnapshot((s) => { raws = s.docs.map((d) => [d.id, structuredClone(d.data())]); lay(); render(); }, lost);
-  for (const k of ["sales", "rents", "people", "searches", "events"]) db.collection(k).onSnapshot((s) => { live[k] = new Map(s.docs.map((d) => [d.id, { ...structuredClone(d.data()), id: d.id }])); render(); }, () => {});
+  for (const k of ["sales", "rents", "people", "searches", "events", "packages"]) db.collection(k).onSnapshot((s) => { live[k] = new Map(s.docs.map((d) => [d.id, { ...structuredClone(d.data()), id: d.id }])); render(); }, () => {});
 })();

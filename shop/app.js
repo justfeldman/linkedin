@@ -9,7 +9,7 @@ const VERDICT = { price: "Need the price", rent: "Need the rent roll", pass: "Re
 let rules = {}, rulesTimer = 0, learned = { cut: 0.05, from: 0 };
 const verdict = (a) => (a.state === "pass" && a.estimate ? "Pays the loan, if the advertised rent is right" : VERDICT[a.state]);
 let props = new Map(), db = null, canWrite = true, ready = false, sampler = null, downloads = null, open = null, drawn = null;
-const pending = new Map(), saving = new Set(), VIEWS = ["map", "people", "value", "list", "areas", "ask"];
+const pending = new Map(), saving = new Set(), VIEWS = ["map", "people", "value", "pitch", "list", "areas", "ask"];
 
 function notice(text) { $("notice").textContent = text; $("notice").hidden = !text; }
 /** Saves whole documents, one at a time for each property, a moment after the last change. */
