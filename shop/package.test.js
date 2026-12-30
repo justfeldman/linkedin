@@ -7,10 +7,10 @@ test("every property makes a deck and a PDF that show the same figures", async (
   for (const p of props) { const k = pack(p); assert.deepEqual(k.checks.filter((c) => !c.ok), [], p.id); const deck = (await D.words(await D.finish(D.one(Px, k), Zip, "nodebuffer"), Zip)).join(" "), r = P.reconcile(k, deck, M.words(M.one(jsPDF, table, k).output("arraybuffer"))); assert.ok(r.ok, p.id + JSON.stringify([r.rows.filter((x) => !x.deck || !x.memo), r.strayDeck, r.strayMemo])); }
 });
 test("the check catches a figure that was changed in one document", async () => {
-  const k = pack(craft), deck = (await D.words(await D.finish(D.one(Px, k), Zip, "nodebuffer"), Zip)).join(" "), memo = M.words(M.one(jsPDF, table, k).output("arraybuffer")); assert.equal(P.reconcile(k, deck.replaceAll("$32,009", "$33,009"), memo).ok, false);
+  const k = pack(craft), deck = (await D.words(await D.finish(D.one(Px, k), Zip, "nodebuffer"), Zip)).join(" "), memo = M.words(M.one(jsPDF, table, k).output("arraybuffer")); assert.equal(P.reconcile(k, deck.replaceAll("$34,143", "$33,009"), memo).ok, false);
 });
 test("missing facts stay missing", () => { const k = pack({ id: "x", name: "1 Test St", city: "Burlington", type: "Plaza", price: 1e6, sf: 5000, tenants: [] }); for (const f of ["noi", "cap", "dscr", "rent"]) assert.equal(P.show(k.F[f]), "Not available"); assert.ok(k.miss.length); });
-test("114 N Craft: three tenants, one closed, seller's NOI kept apart from ours", () => { const k = pack(craft); assert.equal(P.show(k.F.claimNoi), "$44,274"); assert.equal(P.show(k.F.askCap), "8.85%"); assert.equal(P.show(k.F.noi), "$32,009"); assert.equal(P.show(k.F.bigShare), "72.36%"); assert.equal(P.show(k.F.open), "82.28%"); assert.ok(k.risks.some((r) => r.name === "A shop is closed")); });
+test("114 N Craft: three tenants, one closed, seller's NOI kept apart from ours", () => { const k = pack(craft); assert.equal(P.show(k.F.claimNoi), "$44,274"); assert.equal(P.show(k.F.askCap), "8.85%"); assert.equal(P.show(k.F.noi), "$34,143"); assert.equal(P.show(k.F.bigShare), "72.36%"); assert.equal(P.show(k.F.open), "82.28%"); assert.ok(k.risks.some((r) => r.name === "A shop is closed")); assert.equal(P.show(k.F.topDark), "$313,000"); assert.equal(k.T.stress.filter(([t]) => /leaves/.test(t)).length, 2); assert.equal(k.T.tenants.reduce((q, t) => q + t.rent, 0).toFixed(2), "48069.84"); });
 
 /** A stand-in for the user's own PowerPoint file. */
 async function own() {
