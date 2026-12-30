@@ -46,9 +46,11 @@ test("search pages are not accepted as a property page", () => {
   for (const x of require("./listings.json")) for (const l of x.links) if (x.id !== "burlington-strip") assert.ok(E.ownPage(l.url), l.url);
 });
 test("the map link uses the street address", () => {
-  const url = (o) => E.places({ city: "Orlando, FL", country: "US", ...o }).map((x) => x.url).join();
+  const url = (o) => E.places({ city: "Orlando, FL", country: "US", ...o }).filter((x) => /^Map/.test(x.label)).map((x) => x.url).join();
   assert.match(url({ name: "Amscot strip center, 7501 E Colonial Dr" }), /query=7501%20E%20Colonial%20Dr%2C%20Orlando%2C%20FL$/);
   assert.equal(url({ name: "Strip plaza, six tenants" }), "");
+  const dead = { name: "1 A St", city: "X", link: "https://a.example/1", broken: ["https://a.example/1"] };
+  assert.deepEqual(E.places(dead).map((x) => x.label), ["Map and street photos", "Search the web"]);
 });
 test("US cash is compared in Canadian dollars, with US loan rules", () => {
   const us = p({ country: "US" }), s = step(us, { usdCad: 1.5 });

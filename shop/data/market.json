@@ -1,0 +1,317 @@
+{
+ "sales": [
+  {
+   "id": "old-lakeshore-2084",
+   "name": "2084 Old Lakeshore Rd",
+   "city": "Burlington",
+   "type": "Restaurant on the waterfront",
+   "price": 7500000,
+   "sf": 16184,
+   "on": "2026-12-23",
+   "lat": 43.3256,
+   "lon": -79.79217,
+   "asked": 12000000,
+   "note": "Former Emma's Back Porch. It was asking $12,000,000. The rent it was asking before the sale was $35 a sq ft net.",
+   "source": "https://www.burlingtontoday.com/local-news/ancaster-based-business-purchases-emmas-back-porch-for-75-million-13176440",
+   "state": "pending",
+   "trail": [
+    {
+     "on": "2026-12-30",
+     "to": "pending",
+     "why": "Found by web search or in a report"
+    }
+   ]
+  },
+  {
+   "id": "harvester-3100",
+   "name": "3100 Harvester Rd",
+   "city": "Burlington",
+   "type": "Industrial",
+   "price": 35700000,
+   "sf": 121800,
+   "on": "2026-Q3",
+   "lat": 43.35289,
+   "lon": -79.79726,
+   "note": "From the Avison Young investment report.",
+   "source": "",
+   "state": "pending",
+   "trail": [
+    {
+     "on": "2026-12-30",
+     "to": "pending",
+     "why": "Found by web search or in a report"
+    }
+   ]
+  },
+  {
+   "id": "walkers-1121",
+   "name": "1121 Walkers Line",
+   "city": "Burlington",
+   "type": "Industrial",
+   "price": 60500000,
+   "sf": 288200,
+   "on": "2025-Q4",
+   "lat": 43.36938,
+   "lon": -79.79009,
+   "note": "From the Avison Young investment report.",
+   "source": "",
+   "state": "pending",
+   "trail": [
+    {
+     "on": "2026-12-30",
+     "to": "pending",
+     "why": "Found by web search or in a report"
+    }
+   ]
+  },
+  {
+   "id": "walkers-777",
+   "name": "777 Walkers Line",
+   "city": "Burlington",
+   "type": "Industrial",
+   "price": null,
+   "sf": 152679,
+   "on": "",
+   "lat": 43.36197,
+   "lon": -79.78159,
+   "note": "Sold through Lennard. The price is not published.",
+   "source": "https://www.lennard.com/",
+   "state": "pending",
+   "trail": [
+    {
+     "on": "2026-12-30",
+     "to": "pending",
+     "why": "Found by web search or in a report"
+    }
+   ]
+  }
+ ],
+ "rents": [
+  {
+   "name": "Pepperwood Bistro, 1455 Lakeshore Rd",
+   "city": "Burlington",
+   "type": "Restaurant on the waterfront",
+   "sf": 5891,
+   "psf": 48.54,
+   "basis": "Lease, net, rent paid now",
+   "lat": 43.32405,
+   "lon": -79.79681,
+   "source": "https://www.realtor.ca/real-estate/30472076/"
+  },
+  {
+   "name": "2084 Old Lakeshore Rd",
+   "city": "Burlington",
+   "type": "Restaurant on the waterfront",
+   "sf": 16184,
+   "psf": 35,
+   "basis": "Asking, net, before it sold",
+   "lat": 43.3256,
+   "lon": -79.79217,
+   "source": "https://www.burlingtontoday.com/local-news/ancaster-based-business-purchases-emmas-back-porch-for-75-million-13176440"
+  },
+  {
+   "name": "5291 Lakeshore Rd",
+   "city": "Burlington",
+   "type": "Shop",
+   "sf": 725,
+   "psf": 19,
+   "basis": "Asking, net or gross not stated",
+   "lat": 43.36682,
+   "lon": -79.73414,
+   "source": ""
+  },
+  {
+   "name": "5381 Lakeshore Rd",
+   "city": "Burlington",
+   "type": "Shop",
+   "sf": 7800,
+   "psf": 16,
+   "basis": "Asking, sublease to April 2035",
+   "lat": 43.3674,
+   "lon": -79.72947,
+   "source": ""
+  }
+ ],
+ "caps": [
+  [
+   "Toronto area",
+   "retail",
+   "Street-front retail",
+   5.25,
+   5.25,
+   "Avison Young, Q3 2026",
+   "yes"
+  ],
+  [
+   "Toronto area",
+   "retail",
+   "Single-tenant retail",
+   5.25,
+   5.25,
+   "Avison Young, Q3 2026",
+   ""
+  ],
+  [
+   "Toronto area",
+   "retail",
+   "Anchored strip centre",
+   5.25,
+   5.25,
+   "Avison Young, Q3 2026",
+   ""
+  ],
+  [
+   "Toronto area",
+   "retail",
+   "Community shopping centre",
+   6.5,
+   6.5,
+   "Avison Young, Q3 2026",
+   ""
+  ],
+  [
+   "Toronto area",
+   "industrial",
+   "Older, several tenants",
+   5.35,
+   5.35,
+   "Avison Young, Q3 2026",
+   "yes"
+  ],
+  [
+   "Toronto area",
+   "industrial",
+   "Older, one tenant",
+   5.5,
+   5.5,
+   "Avison Young, Q3 2026",
+   ""
+  ],
+  [
+   "Toronto area",
+   "office",
+   "Suburban class A",
+   8,
+   8,
+   "Avison Young, Q3 2026",
+   "yes"
+  ],
+  [
+   "Toronto area",
+   "office",
+   "Suburban class B",
+   9,
+   9,
+   "Avison Young, Q3 2026",
+   ""
+  ],
+  [
+   "Kitchener-Waterloo",
+   "retail",
+   "Urban street front",
+   6,
+   7,
+   "CBRE, Q3 2026",
+   "yes"
+  ],
+  [
+   "Kitchener-Waterloo",
+   "retail",
+   "Strip, no anchor",
+   5.5,
+   6.5,
+   "CBRE, Q3 2026",
+   ""
+  ],
+  [
+   "Kitchener-Waterloo",
+   "retail",
+   "Strip",
+   5.5,
+   6.35,
+   "CBRE, Q3 2026",
+   ""
+  ],
+  [
+   "Kitchener-Waterloo",
+   "retail",
+   "Neighbourhood centre",
+   5,
+   6,
+   "CBRE, Q3 2026",
+   ""
+  ],
+  [
+   "Kitchener-Waterloo",
+   "retail",
+   "Power centre",
+   6,
+   6.5,
+   "CBRE, Q3 2026",
+   ""
+  ],
+  [
+   "Kitchener-Waterloo",
+   "retail",
+   "Regional mall",
+   6,
+   6.5,
+   "CBRE, Q3 2026",
+   ""
+  ],
+  [
+   "London",
+   "retail",
+   "Urban street front",
+   6.25,
+   7.5,
+   "CBRE, Q3 2026",
+   "yes"
+  ],
+  [
+   "London",
+   "retail",
+   "Strip, no anchor",
+   6,
+   7,
+   "CBRE, Q3 2026",
+   ""
+  ],
+  [
+   "London",
+   "retail",
+   "Strip",
+   5.5,
+   6.75,
+   "CBRE, Q3 2026",
+   ""
+  ],
+  [
+   "London",
+   "retail",
+   "Neighbourhood centre",
+   5.75,
+   6.75,
+   "CBRE, Q3 2026",
+   ""
+  ],
+  [
+   "London",
+   "retail",
+   "Power centre",
+   6.5,
+   7.75,
+   "CBRE, Q3 2026",
+   ""
+  ],
+  [
+   "London",
+   "retail",
+   "Regional mall",
+   6.75,
+   7.75,
+   "CBRE, Q3 2026",
+   ""
+  ]
+ ]
+}

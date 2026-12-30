@@ -69,8 +69,9 @@
   /** Everything worth opening to see a property, and a map when there is a street number. */
   function places(p) {
     const seen = new Set(), out = [];
-    for (const x of [...(p.links || []), { label: "Listing", url: p.link }]) if (x && /^https:\/\//.test(x.url || "") && !seen.has(x.url) && seen.add(x.url)) out.push({ label: x.label || "Listing", url: x.url });
+    for (const x of [...(p.links || []), { label: "Listing", url: p.link }]) if (x && /^https:\/\//.test(x.url || "") && !(p.broken || []).includes(x.url) && !seen.has(x.url) && seen.add(x.url)) out.push({ label: x.label || "Listing", url: x.url });
     if (/\d/.test(p.name || "") && p.city) out.push({ label: "Map and street photos", url: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(p.name.split(/, (?=\d)/).pop().replace(/ \(.*\)/, "") + ", " + p.city + (isUS(p) ? "" : ", Ontario")) });
+    if (p.name && p.city) out.push({ label: "Search the web", url: "https://www.google.com/search?q=" + encodeURIComponent(`${p.name.replace(/ \(.*\)/, "")} ${p.city} commercial for sale`) });
     return out;
   }
 
